@@ -6,7 +6,9 @@
 
 SQL
 ```sql
-ALTER TABLE `{$prefix}utilrest`	DROP INDEX `FK_modutil_utilrest_modutil_utilrestcategory`;
+ALTER TABLE `{$prefix}utilrest`
+	DROP INDEX `FK_modutil_utilrest_modutil_utilrestcategory`,
+	DROP FOREIGN KEY `FK_modutil_utilrest_modutil_utilrestcategory`;
 ALTER TABLE `{$prefix}utilrest`
 	CHANGE COLUMN `url` `url` VARCHAR(100) NULL DEFAULT NULL AFTER `permission`,
 	CHANGE COLUMN `category` `category` VARCHAR(50) NULL DEFAULT NULL AFTER `BASIC_auth`;
